@@ -1,1 +1,167 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suka Kata Tractor Service</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f1;color:#172417}
+header{background:#174d24;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:25px;font-weight:bold}
+header p{margin:8px 0 0;color:#d8ead7}
+.hero{margin:16px;background:#dcebd9;padding:22px;border-radius:18px}
+.hero h1{font-size:27px;color:#174d24;margin:0 0 10px}
+.hero p{line-height:1.5}
+select,input{width:100%;padding:13px;border:1px solid #ccd5ca;border-radius:9px;font-size:15px;background:white}
+.section{padding:16px}
+.section h2{color:#174d24}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:white;padding:15px;border-radius:13px;box-shadow:0 2px 8px #0001}
+.service .emoji{font-size:30px}
+.service h3{font-size:16px;margin:9px 0}
+.price{font-weight:bold;color:#207333}
+.small{font-size:12px;color:#666}
+form{background:white;padding:17px;border-radius:14px}
+form label{display:block;font-weight:bold;margin:12px 0 6px}
+button{border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.book{width:100%;background:#19833a;color:white;margin-top:18px}
+.call{background:#174d24;color:white;text-decoration:none;display:block;text-align:center;padding:14px;border-radius:10px;margin-top:10px}
+footer{text-align:center;padding:24px;color:#555;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">🚜 SUKA KATA</div>
+ <p>TRACTOR SERVICE | SINAMAL</p>
+</header>
+
+<div class="hero">
+ <h1 id="welcome">Your Farming Partner!</h1>
+ <p id="intro">Reliable tractor services at your village. Book your service easily through WhatsApp.</p>
+ <label for="language"><b>Choose Language / भाषा चुनें</b></label>
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">English</option>
+  <option value="hi">हिन्दी</option>
+  <option value="or">ଓଡ଼ିଆ</option>
+ </select>
+</div>
+
+<section class="section">
+ <h2 id="serviceTitle">Our Services & Rates</h2>
+ <div class="services">
+  <div class="service"><div class="emoji">🌱</div><h3>Rotavator</h3><div class="price">₹1,700 / Hour</div></div>
+  <div class="service"><div class="emoji">🚜</div><h3>5-Tyne Cultivator</h3><div class="price">₹1,400 / Hour</div></div>
+  <div class="service"><div class="emoji">🌾</div><h3>9-Tyne Cultivator</h3><div class="price">₹1,200 / Hour</div></div>
+  <div class="service"><div class="emoji">🌾</div><h3>Thresher</h3><div class="price">₹1,200 / Hour</div></div>
+  <div class="service"><div class="emoji">🚛</div><h3>Trolley</h3><div class="price">₹600 / Trip</div></div>
+ </div>
+ <p class="small">*Service availability depends on location and schedule.</p>
+</section>
+
+<section class="section">
+ <h2 id="bookingTitle">Book Your Tractor</h2>
+ <form onsubmit="bookService(event)">
+  <label id="nameLabel">Customer Name</label>
+  <input id="customer" required placeholder="Enter your name">
+
+  <label id="phoneLabel">Mobile Number</label>
+  <input id="mobile" type="tel" required pattern="[0-9]{10}" placeholder="10 digit mobile number">
+
+  <label id="serviceLabel">Select Service</label>
+  <select id="service" required>
+   <option value="">Choose service</option>
+   <option>Rotavator - ₹1700/hour</option>
+   <option>5-Tyne Cultivator - ₹1400/hour</option>
+   <option>9-Tyne Cultivator - ₹1200/hour</option>
+   <option>Thresher - ₹1200/hour</option>
+   <option>Trolley - ₹600/trip</option>
+  </select>
+
+  <label id="dateLabel">Required Date</label>
+  <input id="date" type="date" required>
+
+  <label id="locationLabel">Village / Location</label>
+  <input id="location" required placeholder="Enter village name">
+
+  <label id="extraLabel">Additional Details (Optional)</label>
+  <input id="details" placeholder="Hours, field details etc.">
+
+  <button class="book" id="bookButton" type="submit">BOOK NOW ON WHATSAPP</button>
+ </form>
+ <a class="call" href="tel:8117841853">📞 Call: 8117841853</a>
+</section>
+
+<footer>
+ <b>Suka Kata Tractor Service</b><br>
+ Sinamal, Golamunda, Kalahandi, Odisha<br>
+ Your Farming Partner 🚜
+</footer>
+
+<script>
+const translations={
+en:{
+welcome:"Your Farming Partner!",
+intro:"Reliable tractor services at your village. Book your service easily through WhatsApp.",
+serviceTitle:"Our Services & Rates",bookingTitle:"Book Your Tractor",
+nameLabel:"Customer Name",phoneLabel:"Mobile Number",
+serviceLabel:"Select Service",dateLabel:"Required Date",
+locationLabel:"Village / Location",extraLabel:"Additional Details (Optional)",
+bookButton:"BOOK NOW ON WHATSAPP"
+},
+hi:{
+welcome:"आपका खेती का साथी!",
+intro:"आपके गांव में भरोसेमंद ट्रैक्टर सेवा। WhatsApp से आसानी से बुक करें।",
+serviceTitle:"हमारी सेवाएं और रेट",bookingTitle:"अपना ट्रैक्टर बुक करें",
+nameLabel:"ग्राहक का नाम",phoneLabel:"मोबाइल नंबर",
+serviceLabel:"सेवा चुनें",dateLabel:"आवश्यक तारीख",
+locationLabel:"गांव / स्थान",extraLabel:"अतिरिक्त जानकारी (वैकल्पिक)",
+bookButton:"WHATSAPP पर बुक करें"
+},
+or:{
+welcome:"ଆପଣଙ୍କ ଚାଷର ସାଥୀ!",
+intro:"ଆପଣଙ୍କ ଗାଁରେ ଭରସାଯୋଗ୍ୟ ଟ୍ରାକ୍ଟର ସେବା। WhatsApp ରେ ବୁକ୍ କରନ୍ତୁ।",
+serviceTitle:"ଆମ ସେବା ଓ ଦର",bookingTitle:"ଟ୍ରାକ୍ଟର ବୁକ୍ କରନ୍ତୁ",
+nameLabel:"ଗ୍ରାହକଙ୍କ ନାମ",phoneLabel:"ମୋବାଇଲ ନମ୍ବର",
+serviceLabel:"ସେବା ବାଛନ୍ତୁ",dateLabel:"ଆବଶ୍ୟକ ତାରିଖ",
+locationLabel:"ଗାଁ / ସ୍ଥାନ",extraLabel:"ଅତିରିକ୍ତ ବିବରଣୀ",
+bookButton:"WHATSAPP ରେ ବୁକ୍ କରନ୍ତୁ"
+}
+};
+
+function changeLanguage(){
+ const t=translations[document.getElementById("language").value];
+ Object.keys(t).forEach(id=>{
+  document.getElementById(id).textContent=t[id];
+ });
+}
+
+function bookService(e){
+ e.preventDefault();
+ const name=document.getElementById("customer").value;
+ const mobile=document.getElementById("mobile").value;
+ const service=document.getElementById("service").value;
+ const date=document.getElementById("date").value;
+ const location=document.getElementById("location").value;
+ const details=document.getElementById("details").value;
+
+ const message=`SUKA KATA TRACTOR SERVICE - BOOKING
+
+Customer: ${name}
+Mobile: ${mobile}
+Service: ${service}
+Date: ${date}
+Village: ${location}
+Details: ${details}
+
+Please confirm my booking.`;
+
+ const url="https://wa.me/918117841853?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
+}
+</script>
+</body>
+</html>
